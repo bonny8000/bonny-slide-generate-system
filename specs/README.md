@@ -11,10 +11,10 @@ component.
 
 ## How the agent uses this library
 1. Read `foundations/` (the non-negotiable rules) + the chosen `themes/<theme>.md`.
-2. **Structure first:** use `slide-plan.md` to turn the file into a page-by-page plan (one claim per slide).
+2. **Structure first:** use [slide-plan.md](slide-plan.md) to connect each claim to an audience outcome. Review titles, goal coverage and the reading without notes.
 3. **Visuals second:** for each planned page, use `content-map.md` to pick a **layout** and **components**.
 4. Build using `components/*` and `layouts/*` specs (token names only).
-5. Run `audit.md` on the result; fix blockers/majors before delivery.
+5. Repeat the story review and run `audit.md` on the result; fix blockers/majors before delivery.
 6. **Learn:** when the user sends a reference slide image, run `foundations/learn-from-image.md` to fold
    its pattern back into the library (theme-agnostic — color stays a separate layer).
 

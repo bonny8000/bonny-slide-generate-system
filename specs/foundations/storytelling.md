@@ -3,21 +3,29 @@ id: storytelling
 kind: foundation
 status: stable
 ---
-# Storytelling — show the reasoning, not just the result
+# Storytelling — purpose first, evidence before advice
 
-The most common senior feedback: *"you jumped to the conclusion."* Make the reasoning its own slides,
-**before** the conclusion.
+Start with the outcome and observable test in [slide-plan](../slide-plan.md). State what the room
+will understand or decide early. A proposal can open with 「要先測哪個版本？」. The recommendation
+comes after people have seen the basis for choosing. On a content page the title gives the local
+takeaway, supported by what is visible there. A section cover can simply name the next section.
 
-## Order a system/decision like this
-1. **Method slide** — the numbered steps you followed (`stepflow`: ① enumerate → ② relate → ③ package).
-2. **Detail slides** — the **range** (what you listed, framed as range, bilingual handles) and the
-   **relationships** (前後 sequence / 相依 dependency / 並行 parallel) — before any conclusion.
-3. **Then** the conclusion / packaging. Never put the "final model / three ways" first.
+## Choose the sequence by the audience's job
 
-## Mechanisms → one worked example
-Show ONE concrete example as a left-to-right flow (thing → trigger → result), ending on an **enlarged
-one-line takeaway (32–36px)**. One real example beats an abstract diagram.
+| Job | Useful order | How to close |
+|---|---|---|
+| Decide or allocate resources | Question → shared constraints → evidence → options and tradeoffs → recommendation | Ask for the decision or identify what is missing |
+| Understand a system | Purpose → method → range → relationships → final model | Apply the model to one case |
+| Interpret research | Question → scope and method → observations → interpretation → implications | State what the evidence permits and what still needs testing |
+| Learn or practise | Task → one worked example → practice → feedback | Have the audience demonstrate the task |
+| Read an update | What changed → evidence and limits → impact → next step | Say who is affected and what action is needed, if any |
 
-## Continuity
-Every deep-dive opens with a one-line bridge from the previous slide. Separate major parts with a
-`section-cover` (扉頁). Never jump from an overview straight into a sub-topic.
+These are sequences of ideas. Combine them where one page can still carry one claim. Respect a
+requested format. Never add a decision request to an informative deck just to make a strong ending.
+
+## Mechanisms and continuity
+
+Show one concrete example of the mechanism as a left-to-right flow (thing → trigger → result).
+End with an enlarged one-line takeaway (32–36px). In longer decks, use a section cover between major parts and a one-line bridge into
+deep dives. For a short deck, a clear connection between two titles can do that work. Reuse a
+visual reference only when the audience can track a meaningful change across pages.

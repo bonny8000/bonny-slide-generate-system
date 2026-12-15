@@ -1,8 +1,53 @@
 {
   "note": "Reference-deck decisions reviewed for the 2026-08-31 reliability pass. Native data and a clearly labelled schematic UI; no generated editorial artwork claimed.",
+  "brief": {
+    "audiences": [
+      {
+        "who": "產品團隊",
+        "need": "看懂研究裡的困難和設計如何對應",
+        "mode": "read"
+      },
+      {
+        "who": "設計同事",
+        "need": "能把設計選擇連回使用者的顧慮",
+        "mode": "live"
+      }
+    ],
+    "outcome": "聽完能說明為什麼聚會前就要讓參加者知道可以聊什麼",
+    "nonGoals": "這次不決定預算，也不判定單一功能的成效",
+    "success": [
+      {
+        "check": "能用一個情境說明學生為什麼想練口說卻沒有報名",
+        "at": "case-04"
+      },
+      {
+        "check": "能指出一項功能回應了哪個顧慮",
+        "at": "case-08"
+      },
+      {
+        "check": "能說出第一次對話的比例如何改變，並區分觀察和因果",
+        "at": "case-09"
+      }
+    ],
+    "beats": {
+      "barrier": "釐清報名前的顧慮",
+      "choice": "說明哪些資訊能幫助學生開口",
+      "result": "解讀上線後的變化與可借用的做法"
+    },
+    "stance": "從學生的經驗談設計選擇，避免把沒有開口歸咎於個性",
+    "visual": "沿著報名到第一次對話的順序說明，沿用淺色主題，以強調色指出當頁重點",
+    "assumptions": [
+      "為示範規劃流程而假設聽眾與成功標準，原案例的人物和數字均為示例"
+    ]
+  },
   "slides": [
     {
       "id": "case-01",
+      "role": "purpose",
+      "beat": "barrier",
+      "title": "讓語言交換聚會不再讓人卻步",
+      "screen": "校園語言交換 App 的研究、設計與成效",
+      "say": "先想想，第一次去聚會前，你最想知道什麼？",
       "gate": "no",
       "trigger": "structural-page",
       "hard_candidate": false,
@@ -10,6 +55,11 @@
     },
     {
       "id": "case-02",
+      "role": "structure",
+      "beat": "barrier",
+      "title": "本次分享的五個段落",
+      "screen": "從研究背景、人物和問題一路看到功能與成效",
+      "say": "請留意學生在哪一步決定放棄報名",
       "gate": "no",
       "trigger": "structural-page",
       "hard_candidate": false,
@@ -17,6 +67,12 @@
     },
     {
       "id": "case-03",
+      "role": "evidence",
+      "beat": "barrier",
+      "title": "想練口說的人很多，真正開口的機會卻很少",
+      "screen": "並列口說需求、活動回訪率與怕尷尬的比例，68% 的受訪者把怕尷尬列為最大阻力",
+      "say": "想練口說和願意再次參加活動是兩件事，下一頁看學生怎麼說",
+      "source": "示例資料 · 03.html 的校園問卷與活動回訪率",
       "gate": "no",
       "trigger": "native-data",
       "hard_candidate": false,
@@ -24,6 +80,12 @@
     },
     {
       "id": "case-04",
+      "role": "evidence",
+      "beat": "barrier",
+      "title": "兩位使用者，揭示開口前的焦慮",
+      "screen": "小柔擔心沒話聊，阿哲覺得每次都要重新破冰很累",
+      "say": "一個人還沒報名，另一個人已經去過幾次，兩個人卡住的時機不同",
+      "source": "示例人物 · 04.html 的兩段引言",
       "gate": "no",
       "trigger": "native-evidence",
       "hard_candidate": false,
@@ -31,6 +93,15 @@
     },
     {
       "id": "case-05",
+      "role": "finding",
+      "beat": "choice",
+      "title": "與其要求使用者更勇敢，不如降低開口的門檻",
+      "screen": "對照聚會前不確定的事和可提前提供的話題、語言程度與興趣資訊",
+      "say": "先挑可以透過設計改變的部分，哪些問題在報名前就能回答？",
+      "basedOn": [
+        "case-03",
+        "case-04"
+      ],
       "gate": "no",
       "trigger": "native-comparison",
       "hard_candidate": false,
@@ -38,6 +109,12 @@
     },
     {
       "id": "case-06",
+      "role": "evidence",
+      "beat": "choice",
+      "title": "和現有方案相比，我們補上了「第一步」",
+      "screen": "比較四種服務，第一步指的是見面前能不能先知道話題",
+      "say": "只看第一列，哪個方案在見面前就告訴參加者能聊什麼？",
+      "source": "示例比較 · 06.html 的服務比較表",
       "gate": "no",
       "trigger": "precise-table",
       "hard_candidate": false,
@@ -45,6 +122,16 @@
     },
     {
       "id": "case-07",
+      "role": "finding",
+      "beat": "choice",
+      "title": "如果使用者在見面前就知道彼此能聊什麼，開口的焦慮就會大幅下降",
+      "screen": "引述 12 場訪談與 3 場可用性測試的共同觀察",
+      "say": "這是案例裡的設計判斷，訪談沒有量出焦慮下降的幅度",
+      "basedOn": [
+        "case-04",
+        "case-06"
+      ],
+      "source": "設計推論 · 07.html 的訪談摘要",
       "gate": "no",
       "trigger": "structural-page",
       "hard_candidate": false,
@@ -52,6 +139,12 @@
     },
     {
       "id": "case-08",
+      "role": "explain",
+      "beat": "choice",
+      "title": "三個功能，讓對話更容易發生",
+      "screen": "介面示意列出語言程度、興趣標籤配對與校園身分驗證",
+      "say": "小柔如果先看到共同興趣，會想到什麼開場白？",
+      "source": "介面示意 · 08.html",
       "gate": "no",
       "trigger": "ui-mockup",
       "hard_candidate": false,
@@ -59,6 +152,12 @@
     },
     {
       "id": "case-09",
+      "role": "evidence",
+      "beat": "result",
+      "title": "上線三個月，首次對話的轉換明顯提升",
+      "screen": "報名後發生第一次對話的比例從 41% 變成 83%，旁列活動回訪率與滿意度",
+      "say": "前後比較看得到變化，還無法分辨三個功能各自的影響",
+      "source": "示例數據 · 09.html 的上線前後比較",
       "gate": "no",
       "trigger": "native-data",
       "hard_candidate": false,
@@ -66,6 +165,16 @@
     },
     {
       "id": "case-10",
+      "role": "recommendation",
+      "beat": "result",
+      "title": "三個帶得走的設計觀點",
+      "screen": "讓第一步更容易、事前說清楚資訊、讓下一次見面能接著聊",
+      "say": "如果只能先補一項資訊，你會選哪一項？它能解決誰的顧慮？",
+      "basedOn": [
+        "case-04",
+        "case-06",
+        "case-09"
+      ],
       "gate": "no",
       "trigger": "native-principles",
       "hard_candidate": false,

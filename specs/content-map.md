@@ -1,6 +1,7 @@
 # Content → slide map (the "make a slide" engine, stage 2)
 
-Stage 1 (`slide-plan.md`) already named each page's **intention** (its communicative job) and **one claim**.
+[Stage 1](slide-plan.md) has connected each page to a goal and reviewed the story. Derive the shape
+from what belongs on screen. Speaker cues and backup material do not count as visible items.
 Here in stage 2, for each planned page: match it to a **shape**, then use the mapped layout + components.
 **Shape is the index key; intention decides between the candidates it returns** — this mirrors
 `selectionPolicy.primaryKey` in `system/router.json`, which is `shape`. Intention still carries the
@@ -61,7 +62,7 @@ design weight: the same raw text can become a different slide depending on what 
 | Rank what matters most | Prioritized needs / requirements | priority list, ranked needs, top-N requirements, 第一優先/第二優先 | `comparison` or a side panel | `ranked-list` (explicit rank order) | none |
 | List short items each with a visual anchor | Icon + label list | categories, audiences, capabilities, 6 one-liners | `card-grid` or a side rail | `icon-label-row` (icon 20–24px + label) | required — one icon per row |
 
-**Selection rule:** start from the page's **intention** (from `slide-plan.md`), then match the shape.
+**Selection rule:** name the page's job, then filter layouts by the available content shape.
 Prefer the most specific shape. If two fit, pick the one whose **intention matches the page's job** — and
 between equals, the one with a concrete visual (chart/table/illustration) usually wins over plain cards,
 because it carries more meaning per slide.

@@ -3,6 +3,19 @@
 Version history for the skill. The agent does **not** need this at build time; it lives here so
 `SKILL.md` stays a working operating manual. Current version is in `SKILL.md` frontmatter.
 
+## v12.20.0 — audience goals and story review (2026-12-15)
+
+Plan around what the audience should be able to do after the presentation. The same plan connects each slide to that outcome, keeps speaker cues separate from visible evidence and preserves existing illustration decisions.
+
+- **Choose the pace.** Ask for guided planning, an outline only or a direct build. The agent reuses supplied answers and surfaces assumptions when questions are skipped.
+- **Adapt the story.** Open a decision deck with the question and show evidence before recommending an answer. Research, teaching, system walkthroughs and updates use their own sequences.
+- **Read the story three ways.** Run `scripts/validate_story.py` with `--view titles`, `--view map` or `--view reader`. Repeat after writing. A simulated first read can reveal terms or assumptions hidden in the speaker notes.
+- **Check what changed.** Validate goal coverage and evidence links before routing. With HTML, check slide order, IDs and titles against the plan. Existing illustration-only plans still work with their original validator.
+
+The [worked review](https://github.com/bonny8000/bonny-slide-generate-system/blob/v12.20.0/examples/case-study/_content.md#story-review-of-the-original-ten-pages) shows where the ten-page example still needs editorial judgment.
+
+[Planning guide](https://github.com/bonny8000/bonny-slide-generate-system/blob/v12.20.0/specs/slide-plan.md) · [Changes since v12.19.1](https://github.com/bonny8000/bonny-slide-generate-system/compare/v12.19.1...v12.20.0)
+
 ## v12.19.1 — copy rules from selected drafts (2026-11-24)
 
 The slide system now applies the wording preferences reviewed across 33 selection rounds to research slides, product updates and interface examples.

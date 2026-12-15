@@ -9,7 +9,7 @@ layout, builds with shared styles, and reviews the rendered result.
 This repository supplies the instructions, design library, compiler, and validation tools. **It
 requires an agent to plan and build a deck**; it is not a hosted editor or a standalone prompt-to-deck CLI.
 
-[Quick start](#quick-start) · [Examples](#examples) · [Routing](#how-layout-selection-works) ·
+[Quick start](#quick-start) · [Story planning](#story-planning) · [Examples](#examples) · [Routing](#how-layout-selection-works) ·
 [Hypertokens & recipes](#hypertokens-and-recipes) · [Checks & limits](#validation-and-its-limits) ·
 [Agent manual](SKILL.md) · [Changelog](CHANGELOG.md)
 
@@ -22,22 +22,23 @@ Example numbers are demonstration content, not claims about this project.*
 
 | Area | Current scope |
 |---|---|
-| Design library | **27 layouts + 19 components**, supported by 14 foundation specs |
-| Routing | **46 indexed patterns**, 352 triggers in Traditional Chinese, English, and Korean; shape matching with intent disambiguation |
+| Story planning | Audience outcome, content goals, delivery mode, a page-by-page outline and speaker cues with three review views |
+| Design library | **31 layouts + 19 components**, supported by 14 foundation specs |
+| Routing | **50 indexed patterns**, 406 triggers in Traditional Chinese, English, and Korean; shape matching with intent disambiguation |
 | Themes | Light and dark, shared token roles, one theme per deck |
 | Writing | Built-in Taiwan Traditional Chinese rules by writing decision, a guide for each kind of slide text, and the team's own wording; see [How the writing rules help](#how-the-writing-rules-help) |
-| Hypertokens & recipes | **25 hypertokens, 46 connected recipes, 178 slots** — the whole current pattern catalog |
-| Examples | **58 current HTML files**: 54 individual 16:9 slides, 2 posters, 1 reference gallery, 1 scroll viewer |
+| Hypertokens & recipes | **25 hypertokens, 50 connected recipes, 203 slots** — the whole current pattern catalog |
+| Examples | **65 current HTML files**: 61 individual 16:9 slides, 2 posters, 1 reference gallery, 1 scroll viewer |
 | Output | Individual HTML slides, a scrolling HTML deck example, and a working PDF exporter |
-| Regression coverage | **49 unit tests + 40 routing cases**; browser checks run separately |
+| Regression coverage | **72 unit tests + 49 routing cases**; browser checks run separately |
 | Design learning | 55 judged A/B rounds, with 42 usable saved pairs; 115 historical HTML snapshots remain frozen |
 
-Snapshot: **2026-08-31**. Counts describe the checked-in catalog, not an accuracy or quality score. Source indexes:
+Snapshot: **2026-12-15**. Counts describe the checked-in catalog, not an accuracy or quality score. Source indexes:
 [router](system/router.json), [recipe coverage](system/resolved-recipes.json), and
 [verified boundaries](specs/maintenance.md).
 
 The existing PowerPoint bridge has only `title`, `hbars`, and `features` templates. It does **not**
-convert arbitrary HTML or cover all 27 layouts. HTML and PDF are the main delivery paths described here.
+convert arbitrary HTML or cover all 31 layouts. HTML and PDF are the main delivery paths described here.
 
 ## Quick start
 
@@ -64,11 +65,13 @@ The rules for Taiwan Traditional Chinese copy are built in; no second skill is n
 
 ### 2. Provide the brief
 
-Specify the audience, the source material, and one theme. Supply real screenshots, logos, photos,
-or data when the story depends on them. The agent asks for missing required inputs.
+Tell the agent who will read or hear the deck, what they need to do afterward and how you will
+recognize success. For a build, specify one theme and supply the sources, including any real
+screenshots, logos, photos or data the story depends on.
 
 ```text
 請使用 bonny-slide-system，將附件研究整理成給產品團隊的 8 頁簡報。
+會前給主管預讀，會議上請團隊選出下一輪要驗證的問題，能說明選擇的根據就算達成目標。
 使用 light 主題，繁中為主、英文輔助。
 先列出每頁主張、內容形狀與插圖決策，再製作 HTML；檢查並目視確認後匯出 PDF。
 ```
@@ -104,6 +107,39 @@ python3 scripts/export_pdf.py examples/case-study --out work/case-study.pdf
 PDF export keeps text as text where browser/font support allows, verifies one page per input, and
 leaves the source HTML unchanged. Existing output files require `--force`. Export the **individual
 slide files**, not a scroll viewer, gallery, or poster. Review the PDF for font and layout changes.
+
+## Story planning
+
+The [planning guide](specs/slide-plan.md) connects five decisions. Who needs to do what? What
+will get them there? How will they read or hear it? What must each page establish? What belongs
+on screen and what should the speaker add?
+
+| Try asking | How the agent proceeds |
+|---|---|
+| 「先陪我想架構，一次討論一層」 | Draft the current layer from the sources, ask up to three material questions, then wait for the requested checkpoint. |
+| 「先給我大綱，先不要做投影片」 | Give the page table and review. Skip layout and asset production. |
+| 「資料都在附件，直接做」 | Reuse the answers, review the outline internally and build. Ask only about consequential gaps. |
+| 「第 4 頁改成給主管自己讀」 | Move necessary context onto the page and check dependent claims. Keep the rest of the deck intact. |
+
+A decision deck opens with the question and builds toward a recommendation. A research readout
+shows observations before interpretation. For mixed audiences, the page keeps enough context for
+independent reading and the presenter gets separate cues.
+
+One [working plan](examples/case-study/illustration-plan.json) carries the story and the existing
+illustration decisions. Try the three views on the case study. The same commands work before any
+HTML is built.
+
+```bash
+plan=examples/case-study/illustration-plan.json
+python3 scripts/validate_story.py "$plan" --view titles
+python3 scripts/validate_story.py "$plan" --view map
+python3 scripts/validate_story.py "$plan" --view reader
+```
+
+The agent reads the title sequence, checks what each page contributes and tries the story with
+speaker cues hidden. Repeat after writing. The [worked review](examples/case-study/_content.md#story-review-of-the-original-ten-pages)
+shows why page 7 still needs a wording change even though its links pass. Existing illustration-only
+plans continue to work with the illustration validator.
 
 ## Examples
 
@@ -141,7 +177,8 @@ real UI screens, schematic UI mockups, illustrations, icons, logos, and text-onl
 
 ```mermaid
 flowchart LR
-    P["Agent plans<br/>claim + illustration decision"] --> R["Route<br/>shape, then intent"]
+    A["Audience outcome<br/>and success check"] --> P["Page goal, evidence<br/>and story review"]
+    P --> R["Route<br/>shape, then intent"]
     R --> B["Build HTML<br/>shared styles + one theme"]
     B --> V["Run checks<br/>and visual review"]
     V -->|revise| P
@@ -203,7 +240,7 @@ In all three, Monday belongs only to the first draft.
 
 ## Hypertokens and recipes
 
-**The migration is complete for all 46 catalog patterns. It is no longer a three-recipe pilot.**
+**The migration is complete for all 50 catalog patterns. It is no longer a three-recipe pilot.**
 Coverage is at the level of reusable CSS fragments, not a JSON rewrite of every layout rule.
 
 | Layer | Responsibility | Source |
@@ -288,10 +325,11 @@ render at full size, inspect the pages, and fix the weakest results before deliv
 
 | Check | What it covers |
 |---|---|
-| `check_system.py` | Generated-file freshness, current-example sync, the case-study illustration plan, unit tests, and both routing fixtures |
+| `check_system.py` | Generated-file freshness, current-example sync, the case-study story and illustration checks, unit tests, and both routing fixtures |
 | `check_system.py --render` | Adds current individual-slide rendering, the two example decks' pacing checks, and known antipattern cases |
 | `validate_layout.py` | Measured layout, density, language, and visual-moment heuristics; not comprehensive overflow or aesthetic detection |
 | `check_copy.py` | Advisory wording review of built slides (comma after a headline's topic, half-width punctuation in Chinese, mainland terms, stock phrases); always exits 0 and cannot check facts |
+| `validate_story.py` | Goal coverage, declared evidence order and live cues. With HTML, also checks ordered slide IDs and titles. The agent judges evidence and clarity. |
 | `validate_editorial_explainer_plan.py` | Per-slide decision coverage, required assets/provenance fields, and corresponding HTML placement |
 | `validate_generated_illustration.py` | Image decoding, aspect ratio, and a chromatic-pixel threshold for generated artwork |
 | `visual_baseline.py diff` | Compares coarse rendered fingerprints; not a guarantee of pixel equality |
@@ -301,6 +339,7 @@ For a new deck, repository checks alone are insufficient. Validate its own plan 
 
 ```bash
 # Replace my-deck with your deck directory.
+python3 scripts/validate_story.py my-deck/illustration-plan.json my-deck/slides
 python3 scripts/validate_editorial_explainer_plan.py my-deck/illustration-plan.json my-deck/slides
 python3 scripts/validate_layout.py my-deck/slides
 python3 scripts/validate_layout.py my-deck/slides --deck
@@ -308,7 +347,7 @@ python3 scripts/validate_layout.py my-deck/slides --deck
 
 Keep these boundaries visible:
 
-- **Routing:** all 40 cases are regression fixtures, including the former held-out set. A fresh
+- **Routing:** all 49 cases are regression fixtures, including the former held-out set. A fresh
   independent evaluation set has not been built, so there is no verified accuracy score for unseen briefs.
 - **CI:** the current workflow runs core checks on Python 3.10 and 3.12. Browser/font-dependent checks
   and visual review are separate; a green CI run does not imply they ran.

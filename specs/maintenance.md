@@ -3,7 +3,7 @@
 ## Source and generation
 - Edit canonical tokens in `system/tokens.json`, implementation fragments in `system/hypertokens.json`,
   slot bindings in `system/recipes.json`, selection metadata in spec frontmatter, and shared layout
-  styles in `assets/base.css`. All 44 patterns have connected recipes; see [the contract](tokens/recipes.md).
+  styles in `assets/base.css`. All 50 patterns have connected recipes; see [the contract](tokens/recipes.md).
 - Run `python scripts/compile_system.py`, then `python scripts/sync_examples.py`.
 - The generated bundle already contains base.css. Inline one theme and one bundle, never base twice.
 - `<style data-slide>` is the supported place for authored slide-specific overrides. Sync preserves it;
@@ -22,6 +22,7 @@
 ```bash
 python scripts/check_system.py
 python scripts/check_system.py --render
+python scripts/validate_story.py examples/case-study/illustration-plan.json examples/case-study
 python scripts/validate_editorial_explainer_plan.py examples/case-study/illustration-plan.json examples/case-study
 python scripts/verify_rebuild.py light-feature-showcase light-screen-interiors light-idea-evidence
 python scripts/calibrate_gate.py --json work/calibration.json
@@ -31,7 +32,7 @@ Core CI runs compiler freshness, current-example sync, regression tests and both
 Python 3.10/3.12. Browser tests run locally with installed Chromium and fonts; they are not claimed
 as completed by the core CI job. `--render` reports skipped non-slide artifacts explicitly.
 
-There are **58 current HTML files**: 54 individual 1920×1080 slides, two 1080px-wide long posters,
+There are **65 current HTML files**: 61 individual 1920×1080 slides, two 1080px-wide long posters,
 one editorial reference gallery, and one eight-slide scroll viewer. Do not count a viewer as a single
 validated slide or a poster's first viewport as its full page.
 
@@ -46,6 +47,14 @@ A supplied height is not automatic proof that no content is cropped; inspect the
 Gate exit codes: layout/check suite `0` passed applicable checks, `1` a quality/regression failure,
 `2` could not run. A viewer/poster/reference-only invocation without an applicable render cannot
 claim success. Illustration-plan violations use `1`.
+
+## Story planning
+
+The [slide plan](slide-plan.md) defines the brief and page fields. Keep the case study's story rows
+and illustration decisions in the same JSON file. When editing, update the affected goals, title,
+screen description and evidence references together. Check the order against the HTML. Core CI runs
+both validators on this fixture. Existing illustration-only plans retain their original interface.
+Review views are derived Markdown. A reviewer still needs to judge whether the reasoning is persuasive.
 
 ## Writing rules
 
@@ -87,13 +96,13 @@ Print pages are 16:9 (1440×810 PDF points). This exporter deliberately rejects 
 export the individual slide files. Review the exported PDF, especially fonts, before delivery.
 
 `pptx/slidegen.py` is an existing native PowerPoint bridge with **three** template methods: `title`,
-`hbars`, `features`. It does not cover all 25 layouts and does not convert arbitrary HTML to editable
+`hbars`, `features`. It does not cover all 31 layouts and does not convert arbitrary HTML to editable
 PowerPoint. Expanding native PPTX coverage is separate implementation work, not a completed feature.
 
 ## Remaining limits
 - This is an agent skill and tool library, not a hosted app or autonomous generation service.
-- All 40 routing requests are regression fixtures now; there is no fresh independent accuracy score.
-- All 44 patterns have fragment-level recipes, not complete JSON representations of every CSS rule.
+- All 49 routing requests are regression fixtures now; there is no fresh independent accuracy score.
+- All 50 patterns have fragment-level recipes, not complete JSON representations of every CSS rule.
   Structural geometry and contextual overrides remain hand-written; recipes never choose a layout.
 - The plan validator checks real slide coverage and local per-slide asset placement. Generator names
   and reference lists are declarations; fresh-call provenance still needs external tool-call evidence.
@@ -102,7 +111,7 @@ PowerPoint. Expanding native PPTX coverage is separate implementation work, not 
 - Pixel balance heuristics cannot judge evidence quality, aesthetics, all overflow, or factual accuracy.
   The existing example data has not been independently verified as product/research results.
 
-Visual baselines target the 54 current 16:9 slides by default. Capture updates only selected entries,
+Visual baselines target the 61 current 16:9 slides by default. Capture updates only selected entries,
 preserving historical fingerprints. Missing baseline entries fail the diff. Re-capture only after
 reviewing an intentional change, with comparable Chromium/fonts; a new baseline is not independent
 evidence of visual correctness. The committed capture was refreshed after this review on macOS.

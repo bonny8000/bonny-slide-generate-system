@@ -9,6 +9,7 @@ report. They exist because these rules used to be prose only, and prose degrades
 
 ```bash
 python scripts/check_system.py                    # compiler, current-example sync, regression tests
+python scripts/validate_story.py illustration-plan.json slides/  # new decks, ordered IDs and titles
 python scripts/validate_layout.py slides/         # individual 16:9 slides, not a scroll viewer
 python scripts/validate_layout.py slides/ --deck  # ...plus deck-level visual pacing
 ```
@@ -32,6 +33,16 @@ python scripts/validate_layout.py slides/ --deck  # ...plus deck-level visual pa
   intention, hierarchy, and craft.
 
 ## Checks
+### Audience and story ([slide plan](slide-plan.md))
+- [ ] For a new build, validate the same plan before routing and against the final HTML. Resolve
+      orphan pages, uncovered goals, missing grounds and changed titles or order. — major
+- [ ] Read the titles in sequence, explain each page's contribution to an observable outcome, then
+      read as a newcomer with all speaker cues hidden. Report the actual gaps and fixes. — major
+- [ ] The opening states the purpose. Findings and recommendations have visible support. The closing
+      enables the intended decision, demonstration or understanding. No invented audience commitments. — major
+- [ ] Self-read pages survive forwarding. Live cues add useful context. Terms, conditions and bases
+      needed to judge a claim remain visible. Label assumptions in the handoff. — major
+
 ### Theme & color  (foundations/color-discipline.md, themes-and-modes.md)
 - [ ] **One theme across the whole deck** (same mode + same accent on every slide). — blocker if mixed
 - [ ] **≤ 4 color roles**; accent is the only chromatic color. — blocker on a 2nd accent
@@ -165,7 +176,8 @@ bulk-revert example values to base values; check what the slide actually needs.
 `severity · slide · check · what's wrong · suggested fix`
 
 ## Evidence boundaries
-- A successful plan check proves structural coverage and declared local asset placement, not that a
+- Story checks verify declared links and authored text. The agent judges evidence, coherence and clarity.
+- A successful illustration check proves structural coverage and declared local asset placement, not that a
   fresh generator call really occurred. Retain tool-call evidence in the delivery record.
 - `has_visual_moment` reads real authored elements and explicit hidden states; external computed CSS,
   broken images and perceptual size still require rendered review.

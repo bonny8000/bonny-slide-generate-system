@@ -19,6 +19,7 @@ def main():
     commands=[
         ['scripts/compile_system.py','--check'],
         ['scripts/sync_examples.py','--check'],
+        ['scripts/validate_story.py','examples/case-study/illustration-plan.json','examples/case-study'],
         ['scripts/validate_editorial_explainer_plan.py','examples/case-study/illustration-plan.json','examples/case-study'],
         ['-m','unittest','discover','-s','tests'],
         ['scripts/validate_routing.py'],
